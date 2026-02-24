@@ -1,25 +1,29 @@
-apply plugin: 'com.android.application'
+apply plugin: 'java-library'
 
-android {
-    compileSdkVersion 18
-    buildToolsVersion "19.1.0"
+dependencies {
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+    testImplementation 'junit:junit:4.13.2'
+}
 
-    defaultConfig {
-        minSdkVersion 18
-        targetSdkVersion 18
-        versionCode 2
-        versionName "2.0"
+sourceSets {
+    main {
+        java {
+            srcDir 'src/main/java'
+        }
+    }
+    test {
+        java {
+            srcDir 'src/test/java'
+        }
     }
 }
 
-dependencies {
-    repositories {
-        maven {
-            // this must point to the myorepository distributed with the Myo SDK
-            url '../../myorepository'
-        }
-    }
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
 
-    compile 'com.thalmic:myosdk:0.10.0@aar'
-    compile 'com.android.support:appcompat-v7:18.0.0'
+task testReport(type: TestReport) {
+    destinationDir = file("$buildDir/reports/tests")
+    reportOn test
 }
